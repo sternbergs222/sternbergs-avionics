@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training intro video</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#16222a;overflow:hidden}
+#st{position:absolute;left:50%;top:50%;margin:-360px 0 0 -640px;width:1280px;height:720px;background:#1f2f3a;color:#eef3f6;font-family:"IBM Plex Sans","Inter",system-ui,sans-serif;overflow:hidden}
+.sc{position:absolute;inset:0;opacity:0}
+.tx{position:absolute;left:84px;top:140px;width:570px}
+h2{font:700 62px/1.05 "IBM Plex Sans Condensed","Inter Display","Inter",sans-serif;letter-spacing:-.02em;margin:0 0 28px}
+.ln{font-size:30px;line-height:1.35;margin:0 0 14px;color:#d7e3ea}
+.art{position:absolute;left:690px;top:140px;width:520px;height:400px}
+.art svg{width:100%;height:100%}
+.mid{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:0 120px}
+.mid h2{font-size:76px;margin:22px 0 14px}
+.kick{font:600 34px "IBM Plex Sans Condensed","Inter",sans-serif;color:#ff8cc4}
+#foot{position:absolute;left:84px;bottom:34px;font-size:18px;color:#9fb2bd}
+#bar{position:absolute;left:0;bottom:0;height:6px;width:0;background:#ff4fa3}
+#ctl{position:absolute;right:20px;bottom:22px;font:600 18px system-ui,sans-serif;padding:10px 18px;border-radius:8px;border:0;background:#d4006f;color:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="st">
+<section class="sc"><div class="mid">
+ <svg width="120" height="120" viewBox="0 0 34 34"><rect x="1" y="1" width="32" height="32" rx="7" fill="#d4006f"/><path d="M8 22 L17 9 L26 22 M12 17 H22" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <h2>Sternbergs Avionics AMO</h2><p class="ln kick">Employee Training</p><p class="ln">SOP AV-07: LRU removal and installation with ESD control</p>
+</div></section>
+<section class="sc"><div class="tx"><h2>Static damage is invisible</h2><p class="ln">One touch without grounding can damage a unit.</p><p class="ln">It can pass its ops check today and fail weeks later.</p></div>
+ <div class="art"><svg viewBox="0 0 520 400"><rect x="30" y="290" width="460" height="18" rx="4" fill="#8fa1ad"/><rect x="90" y="170" width="340" height="120" rx="8" fill="#3d5464"/><rect x="70" y="162" width="30" height="136" rx="5" fill="#16222a"/><rect x="130" y="200" width="110" height="60" rx="4" fill="#16222a"/><circle id="l2" cx="292" cy="216" r="14" fill="#33d17a"/><g fill="#9fb2bd"><rect x="330" y="206" width="76" height="8" rx="4"/><rect x="330" y="226" width="56" height="8" rx="4"/></g><path id="zap" d="M262 30 L236 98 L276 98 L244 168" stroke="#ffd84a" stroke-width="12" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></div></section>
+<section class="sc"><div class="tx"><h2>Ground yourself first</h2><p class="ln">Test the wrist strap.</p><p class="ln">Clip it to an approved ground.</p><p class="ln">Stay connected while the unit is exposed.</p></div>
+ <div class="art"><svg viewBox="0 0 220 160"><path d="M20 160 C30 120,60 100,96 98 L130 96 C146 95,150 112,136 118 L110 128 L110 160 Z" fill="#e3b48f"/><rect x="74" y="88" width="40" height="28" rx="8" fill="#0f181d" transform="rotate(-6 94 102)"/><rect x="84" y="94" width="20" height="14" rx="3" fill="#ff4fa3" transform="rotate(-6 94 102)"/><path id="cord" pathLength="1" stroke-dasharray="1" d="M94 90 C90 60,140 70,130 46 S160 20,182 30" fill="none" stroke="#ff4fa3" stroke-width="4"/><rect x="176" y="22" width="22" height="18" rx="3" fill="#c7d0d6"/><path id="gnd" d="M198 31 H206 V48 M196 48 H216 M200 55 H212 M203 62 H209" fill="none" stroke="#9fb2bd" stroke-width="3.5"/></svg></div></section>
+<section class="sc"><div class="tx"><h2>Straight in. Never forced.</h2><p class="ln">Cap connectors the moment they separate.</p><p class="ln">Keep the unit level and check the pins.</p><p class="ln">Then do the ops check in the manual.</p></div>
+ <div class="art"><svg viewBox="0 0 220 160"><rect x="10" y="108" width="204" height="10" rx="2" fill="#8fa1ad"/><rect x="200" y="56" width="14" height="52" rx="2" fill="#c7d0d6"/><g id="u4"><rect x="64" y="54" width="136" height="54" rx="4" fill="#3d5464"/><rect x="54" y="50" width="14" height="62" rx="3" fill="#16222a"/><circle cx="61" cy="64" r="4" fill="#c7d0d6"/><circle cx="61" cy="98" r="4" fill="#c7d0d6"/><rect x="80" y="66" width="44" height="28" rx="3" fill="#16222a"/><circle id="l4" cx="142" cy="74" r="6" fill="#9aa7b0"/><g fill="#9fb2bd"><rect x="156" y="70" width="32" height="4" rx="2"/><rect x="156" y="80" width="24" height="4" rx="2"/></g></g></svg></div></section>
+<section class="sc"><div class="tx"><h2>Record what you did</h2><p class="ln">Part and serial number off and on.</p><p class="ln">Elementary work, or a maintenance release?</p><p class="ln">The decision chart tells you which.</p></div>
+ <div class="art"><svg viewBox="0 0 220 160"><rect x="36" y="14" width="150" height="136" rx="5" fill="#3d5464"/><rect x="44" y="20" width="134" height="124" rx="2" fill="#fff"/><g fill="none" stroke="#9aa7b0" stroke-width="5" stroke-linecap="round"><path class="wl" pathLength="1" stroke-dasharray="1" d="M56 40 H164"/><path class="wl" pathLength="1" stroke-dasharray="1" d="M56 56 H150"/><path class="wl" pathLength="1" stroke-dasharray="1" d="M56 72 H158"/><path class="wl" pathLength="1" stroke-dasharray="1" stroke="#141a1f" stroke-width="3" d="M58 104 C70 92,78 112,90 98 S108 104,118 96"/></g><g id="ck5"><circle cx="150" cy="112" r="18" fill="#0f7b4b"/><path d="M141 112 L148 119 L160 105" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div></section>
+<section class="sc"><div class="mid"><h2>Seven steps. One checklist.</h2><p class="ln kick">Start with the Overview</p><p class="ln">Then work through each page of SOP AV-07.</p></div></section>
+<div id="foot">Fictional company. Student capstone project.</div>
+<div id="bar"></div>
+<button id="ctl" type="button">Pause</button>
+</div>
+<script>
+{
+const T=40,S=[[0,5],[5,12.5],[12.5,20.5],[20.5,28.5],[28.5,35.5],[35.5,40]];
+const sc=[...document.querySelectorAll('.sc')],$=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x)),sg=(t,a,b)=>{const x=cl((t-a)/(b-a));return x*x*(3-2*x)};
+const renderAt=t=>{
+ sc.forEach((el,i)=>{const [a,b]=S[i];el.style.opacity=sg(t,a,a+.6)*(i===5?1:1-sg(t,b-.5,b));
+  el.querySelectorAll('h2,.ln').forEach((n,k)=>{const p=sg(t,a+.3+k*.9,a+1+k*.9);n.style.opacity=p;n.style.transform='translateY('+(1-p)*20+'px)'})});
+ const z=t-8;$('zap').style.opacity=(z>0&&z<1.2)?(Math.floor(z*8)%2?.25:1):0;
+ $('l2').setAttribute('fill',t<9.8?'#33d17a':'#ff5a6e');
+ $('cord').style.strokeDashoffset=1-sg(t,14.5,17);$('gnd').setAttribute('stroke',t>17?'#33d17a':'#9fb2bd');
+ $('u4').setAttribute('transform','translate('+(-48*(1-sg(t,22,25)))+',0)');$('l4').setAttribute('fill',t>25.3?'#33d17a':'#9aa7b0');
+ document.querySelectorAll('.wl').forEach((n,k)=>n.style.strokeDashoffset=1-sg(t,30+k*.5,30.8+k*.5));
+ $('ck5').style.opacity=sg(t,32.6,33.1);
+ $('bar').style.width=(t/T*100)+'%';
+};
+window.renderAt=renderAt;
+const st=$('st'),ctl=$('ctl');
+const fit=()=>{st.style.transform='scale('+Math.min(innerWidth/1280,innerHeight/720)+')'};
+addEventListener('resize',fit);fit();
+let cur=0,on=false,t0=0;
+const tick=()=>{if(!on)return;cur=(performance.now()-t0)/1000;if(cur>=T){cur=T;on=false;ctl.textContent='Replay'}renderAt(cur);if(on)requestAnimationFrame(tick)};
+const play=()=>{if(cur>=T)cur=0;t0=performance.now()-cur*1000;on=true;ctl.textContent='Pause';requestAnimationFrame(tick)};
+ctl.addEventListener('click',()=>{if(on){on=false;ctl.textContent='Play'}else play()});
+if(location.hash==='#render'){ctl.style.display='none';renderAt(0)}
+else if(matchMedia('(prefers-reduced-motion:reduce)').matches){renderAt(38);cur=T;ctl.textContent='Replay'}
+else play();
+}
+</script>
+</body>
+</html>
