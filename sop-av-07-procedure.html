@@ -143,9 +143,10 @@ nav.toc a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px var(--pink);bor
     <ol>
      <li>Confirm the defect, the work order and the AMM task for the unit.</li>
      <li>Check the replacement unit: part number, modification status and serial number match what the AMM or parts catalogue allows.</li>
-     <li>Verify it comes with an acceptable release document under CARs 571.07, 571.08 and 571.13, such as an Authorized Release Certificate (TCCA Form One, FAA Form 8130-3 or EASA Form 1).</li>
+     <li>Verify it comes with a release document that suits the part's status under CARs 571.07 (new parts), 571.08 (used, repaired or overhauled parts) and 571.13, such as an Authorized Release Certificate (TCCA Form One, FAA Form 8130-3 or EASA Form 1). A unit taken from another aircraft is outside this SOP.</li>
      <li>Switch off avionics and battery master. Disconnect external power.</li>
      <li>Pull the circuit breakers named in the AMM. Fit collars and tag them.</li>
+     <li>Observe any wait time the AMM gives after removing power, such as gyro run-down, before moving the unit.</li>
     </ol>
     <div class="warn"><b>WARNING</b> Never connect or disconnect a powered unit. Arcing damages pins, and the surge can damage the unit and the rest of the system.</div>
    </div>
@@ -170,11 +171,13 @@ nav.toc a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px var(--pink);bor
    <div>
     <h3><span class="n">3</span>Remove the unit</h3>
     <ol>
-     <li>For front connectors: unlock the coupling ring and pull the connector straight off by its body. Never pull on the wires.</li>
+     <li>If the unit has more than one connector, identify each one before disconnecting.</li>
+     <li>For front connectors: unlock the coupling ring and pull the connector straight off by its body. Never pull on the wires, and do not touch the pins on the unit or the harness.</li>
      <li>Loosen the hold-down knobs and slide the unit straight out of the tray. On rear-connector trays this also separates the rear connector, so keep it level.</li>
      <li>Fit protective caps to the unit connectors and the harness connectors straight away.</li>
      <li>Look at the pins on both sides. Note any that are bent, pushed back or corroded.</li>
     </ol>
+    <div class="caution"><b>CAUTION</b> If the unit has pitot or static line connections, stop. Opening the static system normally calls for a leak test, so that work is outside this SOP. Refer to the AMM.</div>
    </div>
   </article>
 
@@ -213,7 +216,7 @@ nav.toc a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px var(--pink);bor
      <li>Account for all tools, protective caps, hardware and loose material before restoring power. Then remove the collars and tags and reset the circuit breakers.</li>
      <li>Power up and carry out all post-installation checks the AMM specifies for that unit, including any operational check, built-in test (BIT) or configuration verification.</li>
      <li>Check that no new caution or fault messages appear on other systems.</li>
-     <li>If a check fails, don't keep swapping parts. Record the result and troubleshoot using the AMM.</li>
+     <li>If a check fails, don't keep swapping parts. Enter the defect in the journey log. The aircraft is not released until the defect is dealt with. Troubleshoot using the AMM.</li>
      <li>Confirm all access panels, equipment bay doors and interior furnishings removed for the task are reinstalled and secured.</li>
     </ol>
     <div class="warn"><b>WARNING</b> If the AMM requires maintenance actions beyond those permitted for elementary work, such as adjustment, calibration, alignment, software loading or measurements, the work shall be treated as maintenance and needs a maintenance release.</div>
@@ -248,7 +251,8 @@ nav.toc a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px var(--pink);bor
   <div class="arrow">or</div>
   <div class="out mr"><h3>No to any of them</h3><p style="margin:0">It is maintenance. It must be done under the AMO's procedures and a maintenance release must be signed under CAR 571.10 before flight.</p></div>
  </div>
- <p class="small" style="margin-top:14px">Some operators' maintenance control manuals are stricter than the CARs. Always follow the operator's manual if it says more.</p>
+ <p class="small" style="margin-top:14px"><b>What counts as an operational check?</b> A pass or fail self-test is normally an operational check. Anything that is measured, adjusted or loaded is not. If you are unsure, check the wording of Appendix A and ask the certifying person.</p>
+ <p class="small"><b>Who is this chart for?</b> Elementary work is mainly there so owners and operators can do simple tasks. Work done under this AMO's certificate is released in accordance with the MPM unless the owner has authorized it as elementary work. Commercial operators may have extra conditions in their maintenance control manual, so always follow the operator's manual if it says more.</p>
 </div></section>
 <section class="band"><div class="wrap"><a class="btn next" href="sop-av-07-checklist.html">Next: Checklist</a></div></section>
 </main>
