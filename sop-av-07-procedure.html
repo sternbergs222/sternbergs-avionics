@@ -132,6 +132,7 @@ nav.toc a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px var(--pink);bor
 .dots{position:fixed;right:16px;top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:10px;z-index:6}
 .dots a{width:13px;height:13px;border-radius:50%;border:2px solid var(--mut);background:var(--bg)}
 .dots a.on{background:var(--pink);border-color:var(--pink)}
+@media(min-width:760px){html{scroll-snap-type:y mandatory;scroll-padding-top:54px}.step{min-height:calc(100vh - 54px);padding:20px 0;scroll-snap-align:start;scroll-snap-stop:always}.step li{font-size:clamp(14px,2.2vh,17px)}.step h3{font-size:clamp(22px,4vh,34px)}.step .art{max-height:68vh}.snap{scroll-snap-align:start}footer.snap{scroll-snap-align:end}}
 </style>
 </head>
 <body>
@@ -271,5 +272,6 @@ nav.toc a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px var(--pink);bor
 <script>
 {document.documentElement.classList.add('js');const st=[...document.querySelectorAll('.step')];const d=document.createElement('nav');d.className='dots';d.setAttribute('aria-label','Steps');st.forEach((s,i)=>{s.id='step-'+(i+1);const a=document.createElement('a');a.href='#step-'+(i+1);a.setAttribute('aria-label','Step '+(i+1));a.title='Step '+(i+1);d.appendChild(a)});document.body.appendChild(d);const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');if(e.intersectionRatio>.5){const i=st.indexOf(e.target);[...d.children].forEach((a,k)=>a.classList.toggle('on',k===i))}}),{threshold:[.15,.55]});st.forEach(s=>io.observe(s));}
 </script>
+<script>(function(){var st=document.querySelector('.steps');if(!st)return;var f=document.querySelector('.flag');if(f)f.classList.add('snap');var e=st;while(e&&e!==document.body){var n=e.nextElementSibling;while(n){if(n.tagName!=='SCRIPT'&&!n.classList.contains('dots'))n.classList.add('snap');n=n.nextElementSibling}e=e.parentElement}})();</script>
 </body>
 </html>
