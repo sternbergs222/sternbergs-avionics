@@ -133,8 +133,8 @@ nav.toc a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px var(--pink);bor
 <main>
 <section class="band" id="checklist"><div class="wrap">
  <h2>Task checklist</h2>
- <div class="bar"><div class="prog" aria-hidden="true"><i id="pf"></i></div><span id="pc" class="cond" style="font-weight:600;white-space:nowrap">0 of 0 done</span><button class="btn" id="reset" type="button">Clear checklist</button></div>
- <div class="check" id="ck"></div>
+ <div class="printhead"><h1>SOP AV-07 Task checklist: avionics LRU removal and installation with ESD control</h1><p>Sternbergs Avionics AMO is a fictional company (student capstone project). Rev 3, December 2026. This checklist does not replace the AMM or other approved data.</p><div class="pf"><div>Aircraft registration</div><div>Work order</div><div>AMM task</div><div>Date</div><div>Unit part number</div><div>Serial no. removed</div><div>Serial no. installed</div><div>Release document no.</div></div></div><div class="bar"><div class="prog" aria-hidden="true"><i id="pf"></i></div><span id="pc" class="cond" style="font-weight:600;white-space:nowrap">0 of 0 done</span><button class="btn" id="reset" type="button">Clear checklist</button><button class="btn pbtn" id="printck" type="button">Print checklist</button></div>
+ <div class="check" id="ck"></div><div class="printfoot"><p>Work classed as: &#9744; Elementary work (journey log entry, CAR 605.94) &nbsp;&nbsp; &#9744; Maintenance (maintenance release, CAR 571.10)</p><div class="pf"><div>Technician name</div><div>Signature</div><div>Licence or authorization no.</div></div></div>
 </div></section>
 <section class="band"><div class="wrap"><a class="btn next" href="sop-av-07-quick-card.html">Next: Quick card</a></div></section>
 </main>
@@ -161,6 +161,8 @@ document.getElementById('reset').addEventListener('click',()=>{btns.forEach(b=>b
 upd();
 }
 </script>
+<style>.printhead,.printfoot{display:none}.pbtn{margin-left:8px}@media print{@page{margin:13mm}.flag,.site,nav.toc,header.band,footer,.bar,.wdone,.wconf{display:none!important}main section.band+section.band{display:none!important}body{background:#fff!important;color:#000}.band{padding:0!important;background:none!important}.wrap{max-width:none!important;padding:0!important}#checklist h2{display:none}.printhead,.printfoot{display:block}.printhead h1{font-size:15pt;margin:0;color:#000}.printhead p{font-size:8.5pt;margin:3px 0 10px}.pf{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 14px;margin:0 0 10px}.pf div{border-bottom:1px solid #000;height:30px;font-size:7.5pt;color:#333}#ck{display:block!important;columns:2;column-gap:26px}#ck .grp{font-size:10pt;font-weight:700;margin:8px 0 3px;padding:3px 6px;background:#e3e3e3!important;break-after:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}#ck button{display:flex!important;gap:8px;align-items:flex-start;width:100%;text-align:left;border:0!important;background:none!important;box-shadow:none!important;padding:3px 0!important;margin:0!important;font-size:9.5pt;line-height:1.3;color:#000!important;break-inside:avoid;min-height:0!important}#ck .box{flex:none;width:11px;height:11px;border:1.4px solid #000!important;background:none!important;border-radius:2px;margin-top:2px}.printfoot{margin-top:12px;font-size:9pt}.printfoot .pf{grid-template-columns:repeat(3,1fr)}.printfoot p{margin:0 0 8px}}</style>
+<script>document.getElementById("printck").addEventListener("click",function(){window.print()});</script>
 <script src="wow.js" defer></script>
 </body>
 </html>
