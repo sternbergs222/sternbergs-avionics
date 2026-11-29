@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LRU Removal SOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a controlled shop document an apprentice can follow on the ramp
+   IDEA an AMO task card: header block, numbered steps, caution boxes, sign-off record
+   PICTURE an animated drawing of an LRU sliding into its tray with the technician grounded by a wrist strap
+   COLOUR white card, avionics slate bands, ESD shielding-bag pink as the sharp accent, tag red for cautions
+   TYPE IBM Plex Sans Condensed for headings and labels + IBM Plex Sans for text
+   LAYOUT header band with title left and drawing right on a laptop; stacked title, drawing, contents on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10161b);--ink:light-dark(#141a1f,#e7ecef);--mut:light-dark(#4d5a63,#9fb0ba);--slate:light-dark(#1f2f3a,#0b1115);--slate2:light-dark(#2c4150,#18242c);--line:light-dark(#d5dde2,#2a3943);--tint:light-dark(#f2f5f7,#162027);--pink:light-dark(#d4006f,#ff4fa3);--pinkbg:light-dark(#fde8f2,#3a1428);--red:light-dark(#c8102e,#ff5a6e);--redbg:light-dark(#fdeaea,#3a171c);--ok:light-dark(#0f7b4b,#3fd18f);--metal:light-dark(#9aa7b0,#5f6f7a);--metal2:light-dark(#c7d0d6,#7f909b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.cond{font-family:"IBM Plex Sans Condensed","Arial Narrow",sans-serif}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:.2em 0 .35em;text-wrap:balance;font-weight:700}
+h2{font-size:clamp(24px,2.6vw,30px);line-height:1.15;margin:0 0 .5em;font-weight:700;letter-spacing:-.01em}
+h3{font-size:19px;line-height:1.25;margin:0 0 .35em;font-weight:600}
+p{margin:0 0 .8em}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header.band{background:var(--slate);color:#eef3f6;padding-bottom:0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:end}
+.org{font:600 16px/1.3 "IBM Plex Sans Condensed",sans-serif;color:#cfe0ea;display:flex;gap:10px;align-items:center}
+.org svg{flex:none}
+.lede{color:#d7e3ea;max-width:34em;font-size:17px}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#3b5262;border:1px solid #3b5262;margin:22px 0 clamp(28px,4vw,60px);max-width:560px}
+.meta div{background:var(--slate2);padding:8px 12px}
+.meta b{display:block;font:600 13px/1.3 "IBM Plex Sans Condensed",sans-serif;color:#9fbccc}
+.meta span{font-size:15px;white-space:nowrap}
+.fig{position:relative;min-height:340px;align-self:stretch}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.notice{background:var(--pinkbg);border-left:4px solid var(--pink);padding:12px 16px;font-size:15px;margin:0}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px);max-width:1280px;margin:0 auto}
+nav.toc a{flex:none;text-decoration:none;font:600 15px/1 "IBM Plex Sans Condensed",sans-serif;padding:13px 12px;border-radius:6px;color:var(--mut)}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--tint);color:var(--ink)}
+@media(max-width:899px){nav.toc{position:static}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.panel{background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+ul.clean{margin:0;padding-left:1.15em}
+ul.clean li{margin:.25em 0}
+.refs{width:100%;border-collapse:collapse;font-size:15px}
+.refs th,.refs td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.refs th{font:600 14px/1.3 "IBM Plex Sans Condensed",sans-serif;color:var(--mut)}
+.refs td:first-child{white-space:nowrap;font-weight:600}
+.alt{background:var(--tint)}
+.steps{display:grid;gap:18px;counter-reset:s}
+.step{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px;align-items:start}
+.step .art{background:var(--tint);border-radius:8px;aspect-ratio:11/8;display:grid;place-items:center}
+.step .art svg{width:100%;height:100%}
+.step h3 .n{display:inline-block;min-width:2.1em;color:var(--pink)}
+.step ol{margin:.2em 0 .6em;padding-left:1.3em}
+.step li{margin:.3em 0}
+.caution,.warn{border-radius:6px;padding:10px 14px;font-size:15px;margin-top:8px}
+.caution{background:var(--pinkbg);border-left:4px solid var(--pink)}
+.warn{background:var(--redbg);border-left:4px solid var(--red)}
+.caution b,.warn b{font-family:"IBM Plex Sans Condensed",sans-serif;letter-spacing:.01em}
+.decide{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0;align-items:stretch}
+.q{border:2px solid var(--ink);border-radius:10px;padding:14px 16px;font-weight:600;text-align:center;align-self:center}
+.arrow{display:grid;place-items:center;color:var(--mut);font:600 14px "IBM Plex Sans Condensed",sans-serif;padding:8px}
+.out{border-radius:10px;padding:16px 18px}
+.out.ew{background:color-mix(in srgb,var(--ok) 12%,var(--bg));border:1px solid color-mix(in srgb,var(--ok) 45%,var(--bg))}
+.out.mr{background:var(--redbg);border:1px solid color-mix(in srgb,var(--red) 40%,var(--bg))}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.check{display:grid;gap:8px}
+.check button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;text-align:left;width:100%;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:15px/1.45 "IBM Plex Sans",sans-serif;cursor:pointer}
+.check button:hover{border-color:var(--mut)}
+.check button:focus-visible,.btn:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.box{width:24px;height:24px;border:2px solid var(--mut);border-radius:5px;display:grid;place-items:center;margin-top:1px}
+.check button[aria-pressed=true]{background:color-mix(in srgb,var(--ok) 9%,var(--bg));border-color:color-mix(in srgb,var(--ok) 50%,var(--bg))}
+.check button[aria-pressed=true] .box{background:var(--ok);border-color:var(--ok)}
+.check button[aria-pressed=true] .box::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.grp{font:600 15px "IBM Plex Sans Condensed",sans-serif;color:var(--mut);margin:14px 0 2px}
+.bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.prog{flex:1 1 200px;height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.btn{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "IBM Plex Sans Condensed",sans-serif;cursor:pointer}
+.card{border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--bg)}
+.card .top{background:var(--pink);color:#fff;padding:12px 18px;font:700 20px/1.2 "IBM Plex Sans Condensed",sans-serif}
+.card .body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.card .cell{padding:14px 18px;border-top:1px solid var(--line)}
+.card .cell:nth-child(odd){border-right:1px solid var(--line)}
+.card .cell b{display:block;font:600 16px "IBM Plex Sans Condensed",sans-serif;margin-bottom:2px}
+.card .cell span{font-size:15px;color:var(--mut)}
+.scroll{overflow-x:auto}
+footer.band{background:var(--slate);color:#cfdbe2;font-size:15px}
+footer a{color:#fff}
+.sig{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:12px;margin-top:10px}
+.sig div{border-bottom:1px solid var(--line);padding:22px 0 4px;color:var(--mut);font-size:14px}
+.small{font-size:14px;color:var(--mut)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.fig{min-height:280px}.meta{margin-bottom:8px}.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.two,.flow{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:minmax(0,1fr)}.step .art{max-width:300px}.decide{grid-template-columns:minmax(0,1fr)}.arrow{padding:6px}.card .body{grid-template-columns:minmax(0,1fr)}.card .cell:nth-child(odd){border-right:0}}
+@media(max-width:600px){.refs{font-size:14px}.refs thead{display:none}.refs tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.refs td{border:0;padding:2px 0;white-space:normal!important}}
+@keyframes slide{0%,12%{transform:translateX(-150px)}48%,100%{transform:translateX(0)}}
+@keyframes lamp{0%,55%{fill:var(--metal)}62%,100%{fill:#33d17a}}
+@keyframes glow{0%,55%{opacity:0}62%,100%{opacity:.9}}
+.unit{animation:slide 6s ease-in-out infinite alternate}
+.lamp{animation:lamp 6s step-end infinite alternate}
+.halo{animation:glow 6s ease infinite alternate}
+@media(prefers-reduced-motion:reduce){.unit,.lamp,.halo{animation:none}.lamp{fill:#33d17a}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <div class="org"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="7" fill="#d4006f"/><path d="M8 22 L17 9 L26 22 M12 17 H22" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Sternbergs Avionics AMO</div>
+   <h1>Avionics LRU removal and installation with ESD control</h1>
+   <p class="lede">How we remove, protect and refit line replaceable units in our shop, so the unit we install is the unit that works, and the record matches what we did.</p>
+   <div class="meta">
+    <div><b>Document</b><span>SOP AV-07</span></div>
+    <div><b>Revision</b><span>Rev 1, Dec 2026</span></div>
+    <div><b>Prepared by</b><span>Maris Sternbergs</span></div>
+    <div><b>Applies to</b><span>Avionics shop and line</span></div>
+   </div>
+  </div>
+  <div class="fig" role="img" aria-label="Drawing of a technician's hand with an ESD wrist strap grounded to the aircraft while an avionics unit slides into its mounting tray and its status lamp turns green">
+   <svg viewBox="0 0 560 360" preserveAspectRatio="xMidYMax meet">
+    <defs>
+     <linearGradient id="gU" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6f7c"/><stop offset="1" stop-color="#394b57"/></linearGradient>
+     <linearGradient id="gR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f4452"/><stop offset="1" stop-color="#263845"/></linearGradient>
+    </defs>
+    <rect x="250" y="40" width="300" height="320" fill="url(#gR)"/>
+    <g fill="#3d5464"><rect x="262" y="58" width="276" height="56" rx="4"/><rect x="262" y="250" width="276" height="56" rx="4"/></g>
+    <g fill="#1a2832"><rect x="276" y="72" width="60" height="6" rx="2"/><rect x="276" y="84" width="40" height="6" rx="2"/><rect x="276" y="264" width="60" height="6" rx="2"/><rect x="276" y="276" width="40" height="6" rx="2"/></g>
+    <circle cx="510" cy="86" r="7" fill="#33d17a"/><circle cx="510" cy="278" r="7" fill="#33d17a"/>
+    <rect x="250" y="226" width="300" height="10" fill="#1a2832"/>
+    <rect x="236" y="214" width="320" height="14" rx="3" fill="#8fa1ad"/>
+    <rect x="236" y="225" width="320" height="4" fill="#6c7f8b"/>
+    <rect x="526" y="140" width="22" height="70" rx="3" fill="#b9c6ce"/>
+    <g fill="#e2a33b"><rect x="531" y="150" width="12" height="6" rx="1"/><rect x="531" y="162" width="12" height="6" rx="1"/><rect x="531" y="174" width="12" height="6" rx="1"/><rect x="531" y="186" width="12" height="6" rx="1"/></g>
+    <g class="unit">
+     <rect x="282" y="134" width="244" height="80" rx="5" fill="url(#gU)"/>
+     <rect x="282" y="134" width="244" height="5" rx="2" fill="#7c929f"/>
+     <rect x="270" y="130" width="18" height="88" rx="3" fill="#24333d"/>
+     <circle cx="279" cy="148" r="5" fill="#9aa7b0"/><circle cx="279" cy="200" r="5" fill="#9aa7b0"/>
+     <rect x="300" y="152" width="70" height="40" rx="3" fill="#16222a"/>
+     <rect x="306" y="158" width="58" height="28" rx="2" fill="#20404f"/>
+     <circle cx="395" cy="160" r="12" fill="none" stroke="#33d17a" stroke-width="6" class="halo" opacity="0"/>
+     <circle class="lamp" cx="395" cy="160" r="6"/>
+     <g fill="#9fb2bd"><rect x="420" y="152" width="80" height="4" rx="2"/><rect x="420" y="162" width="64" height="4" rx="2"/><rect x="420" y="172" width="72" height="4" rx="2"/></g>
+     <rect x="282" y="210" width="244" height="4" fill="#25343e"/>
+    </g>
+    <path d="M150 300 C 130 262, 200 280, 206 250 S 200 236, 244 248" fill="none" stroke="#d4006f" stroke-width="4"/>
+    <rect x="252" y="240" width="18" height="16" rx="3" fill="#c7d0d6"/><circle cx="261" cy="248" r="3" fill="#33d17a"/>
+    <rect x="236" y="238" width="18" height="20" rx="3" fill="#e9eef1"/>
+    <path d="M10 360 C 30 320, 70 300, 120 296 L 168 292 C 186 291, 192 310, 176 318 L 150 330 L 150 360 Z" fill="#e3b48f"/>
+    <path d="M168 292 C 186 291, 192 310, 176 318 L 160 324 C 170 312, 172 300, 168 292 Z" fill="#c9926b"/>
+    <rect x="112" y="286" width="44" height="30" rx="8" fill="#1b1b1f" transform="rotate(-8 134 301)"/>
+    <rect x="124" y="292" width="20" height="16" rx="3" fill="#d4006f" transform="rotate(-8 134 301)"/>
+    <path d="M0 360 C 10 330, 40 312, 80 305 L 96 360 Z" fill="#203646"/>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="toc" aria-label="Sections"><div class="scroll">
+ <a href="#purpose">Purpose and scope</a><a href="#refs">References</a><a href="#roles">Roles</a><a href="#tools">Tools</a><a href="#procedure">Procedure</a><a href="#elementary">Elementary work?</a><a href="#checklist">Checklist</a><a href="#card">Quick card</a><a href="#mistakes">Common mistakes</a><a href="#record">Record</a>
+</div></nav>
+
+<main>
+<section class="band" id="purpose"><div class="wrap">
+ <p class="notice"><b>Student capstone project.</b> Sternbergs Avionics AMO is a fictional organization. This SOP shows how a shop procedure could be written. It does not replace the aircraft maintenance manual (AMM), component maintenance manual (CMM), the Canadian Aviation Regulations or any approved data. Where this SOP and approved data disagree, approved data wins.</p>
+ <div class="two" style="margin-top:28px">
+  <div>
+   <h2>Purpose</h2>
+   <p>Electrostatic discharge can damage avionics without leaving a mark. A unit handled without grounding can pass its ops check today and fail weeks later, then come back from the shop as "no fault found". Bent pins, uncapped connectors and incomplete records cause the same kind of repeat snag.</p>
+   <p>This SOP sets one way of working for every LRU swap so ESD protection, connector care, the ops check and the paperwork happen every time, in the same order.</p>
+  </div>
+  <div>
+   <h2>Scope</h2>
+   <ul class="clean">
+    <li><b>Covers:</b> removal and installation of rack-mounted or tray-mounted avionics units designed for quick replacement, on aircraft maintained by the AMO.</li>
+    <li><b>Does not cover:</b> wiring repairs, software or database loading, units that need adjustment, alignment or measured performance testing after installation, and bench repair of the unit itself.</li>
+    <li>The specific removal steps, torque values, safety wiring and ops check for each unit come from the AMM or CMM. This SOP adds the shop practices around them.</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt" id="refs"><div class="wrap">
+ <h2>The rules this SOP is built on</h2>
+ <div class="scroll"><table class="refs">
+  <thead><tr><th>Reference</th><th>What it requires</th><th>Where it shows up here</th></tr></thead>
+  <tbody>
+   <tr><td>CAR 571.02</td><td>Maintenance and elementary work are done using the manufacturer's methods, techniques and practices, or equivalent ones, with the right tools and equipment.</td><td>Every step points back to the AMM or CMM</td></tr>
+   <tr><td>CAR 571.03</td><td>The person doing the work records it in the technical records: what was done, the date, and who did it.</td><td>Step 7, Records</td></tr>
+   <tr><td>CAR 571.10</td><td>Maintenance needs a maintenance release signed by an authorized person before the aircraft flies.</td><td>Step 7 and the decision chart</td></tr>
+   <tr><td>Std 625, App. A, item 18</td><td>Removing and replacing rack-mounted avionics designed for rapid replacement can be elementary work, but only when nothing more than an operational check is needed.</td><td>Elementary work decision chart</td></tr>
+   <tr><td>CAR 605.94</td><td>Elementary work is recorded in the journey log.</td><td>Step 7, Records</td></tr>
+   <tr><td>AMM / CMM</td><td>Unit-specific removal, installation and ops check steps, torque and safetying.</td><td>Steps 3 to 6</td></tr>
+   <tr><td>ANSI/ESD S20.20</td><td>Industry standard for an ESD control program: grounding, protected areas, packaging and testing.</td><td>Steps 2, 3 and 4</td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<section class="band" id="roles"><div class="wrap">
+ <h2>Who does what</h2>
+ <div class="three">
+  <div class="panel"><h3>Technician or apprentice</h3><p>Follows this SOP and the AMM. Wears and tests the wrist strap. Caps connectors, tags units and fills in the work record. Apprentices work under direct supervision.</p></div>
+  <div class="panel"><h3>Certifying person</h3><p>An AME or other person authorized under the AMO's MPM. Checks the work and records before signing the maintenance release when one is needed.</p></div>
+  <div class="panel"><h3>Stores</h3><p>Issues serviceable units in ESD packaging with their release paperwork. Receives removed units tagged and bagged, and keeps them apart from serviceable stock.</p></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="tools"><div class="wrap two">
+ <div>
+  <h2>Tools and materials</h2>
+  <ul class="clean">
+   <li>Wrist strap with coil cord and built-in resistor, plus a wrist strap tester</li>
+   <li>Grounded ESD work mat for any bench or seat work</li>
+   <li>Static shielding bags (metallized) or the manufacturer's ESD container</li>
+   <li>ESD-safe protective caps for unit and harness connectors</li>
+   <li>Circuit breaker collars and "do not operate" tags</li>
+   <li>Unserviceable tags; the replacement unit's release paperwork</li>
+   <li>Tools, torque values and safety wire called up in the AMM</li>
+  </ul>
+ </div>
+ <div>
+  <h2>Pink bag or silver bag?</h2>
+  <p>Pink anti-static bags only stop the bag itself from building up a charge. They don't shield what's inside from a discharge. Sensitive units go in a <b>silver static shielding bag</b> or the container the unit was shipped in.</p>
+  <div class="caution"><b>CAUTION</b> Never put an ESD-sensitive unit down on a toolbox, seat or carpet, even for a moment. Bag it or place it on the grounded mat.</div>
+ </div>
+</div></section>
+
+<section class="band" id="procedure"><div class="wrap">
+ <h2>Procedure</h2>
+ <p class="small" style="margin-bottom:18px">Do the steps in order. The AMM steps for the specific unit fit inside steps 3 to 6.</p>
+ <div class="steps">
+
+  <article class="step">
+   <div class="art"><svg viewBox="0 0 220 160" aria-hidden="true"><rect x="20" y="30" width="180" height="100" rx="6" fill="var(--slate2)"/><g fill="#1a1a1e"><circle cx="55" cy="70" r="12"/><circle cx="110" cy="70" r="12"/><circle cx="165" cy="70" r="12"/></g><rect x="100" y="58" width="20" height="24" rx="4" fill="#1a1a1e"/><rect x="98" y="62" width="24" height="10" rx="3" fill="var(--red)"/><path d="M110 82 V100" stroke="var(--ink)" stroke-width="2"/><rect x="92" y="100" width="36" height="44" rx="3" fill="var(--red)"/><circle cx="110" cy="108" r="3" fill="var(--bg)"/><rect x="98" y="118" width="24" height="3" fill="#fff" opacity=".8"/><rect x="98" y="126" width="18" height="3" fill="#fff" opacity=".8"/></svg></div>
+   <div>
+    <h3><span class="n">1</span>Prepare and make the aircraft safe</h3>
+    <ol>
+     <li>Confirm the defect, the work order and the AMM task for the unit.</li>
+     <li>Check the replacement unit: part number, modification status and serial number match what the AMM or parts catalogue allows, and its release paperwork is with it.</li>
+     <li>Switch off avionics and battery master. Disconnect external power.</li>
+     <li>Pull the circuit breakers named in the AMM. Fit collars and tag them.</li>
+    </ol>
+    <div class="warn"><b>WARNING</b> Never connect or disconnect a powered unit. Arcing damages pins, and the surge can damage the unit and the rest of the system.</div>
+   </div>
+  </article>
+
+  <article class="step">
+   <div class="art"><svg viewBox="0 0 220 160" aria-hidden="true"><path d="M20 160 C 30 120, 60 100, 96 98 L 130 96 C 146 95, 150 112, 136 118 L 110 128 L 110 160 Z" fill="#e3b48f"/><rect x="74" y="88" width="40" height="28" rx="8" fill="#1b1b1f" transform="rotate(-6 94 102)"/><rect x="84" y="94" width="20" height="14" rx="3" fill="var(--pink)" transform="rotate(-6 94 102)"/><path d="M94 90 C 90 60, 140 70, 130 46 S 160 20, 182 30" fill="none" stroke="var(--pink)" stroke-width="4"/><rect x="176" y="22" width="22" height="18" rx="3" fill="var(--metal2)"/><path d="M198 31 H214" stroke="var(--ok)" stroke-width="4"/><path d="M206 31 V48 M198 48 H214 M201 54 H211 M204 60 H208" stroke="var(--ok)" stroke-width="3"/></svg></div>
+   <div>
+    <h3><span class="n">2</span>Ground yourself before you touch anything</h3>
+    <ol>
+     <li>Test the wrist strap on the tester. If it fails, replace it. Don't work without one.</li>
+     <li>Wear it snug on bare skin, not over a sleeve.</li>
+     <li>Clip the cord to the aircraft's ESD ground jack or a bare-metal ground point the AMM allows.</li>
+     <li>Have the shielding bag, caps and tags within reach before the unit comes out.</li>
+    </ol>
+    <div class="caution"><b>CAUTION</b> Stay connected the whole time the unit and its connectors are exposed. If you have to unclip, put the unit in its bag first.</div>
+   </div>
+  </article>
+
+  <article class="step">
+   <div class="art"><svg viewBox="0 0 220 160" aria-hidden="true"><rect x="10" y="50" width="70" height="60" rx="5" fill="var(--slate2)"/><rect x="80" y="62" width="26" height="36" rx="4" fill="var(--metal)"/><g fill="#e2a33b"><circle cx="93" cy="72" r="2.5"/><circle cx="93" cy="80" r="2.5"/><circle cx="93" cy="88" r="2.5"/></g><rect x="134" y="58" width="34" height="44" rx="6" fill="var(--metal2)"/><path d="M168 80 C 190 80, 196 100, 214 104" stroke="var(--ink)" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M128 80 H112" stroke="var(--pink)" stroke-width="3" stroke-dasharray="4 4"/><path d="M116 74 L110 80 L116 86" stroke="var(--pink)" stroke-width="3" fill="none"/><rect x="128" y="120" width="24" height="22" rx="4" fill="#f2c94c"/><text x="140" y="155" font-size="11" text-anchor="middle" fill="var(--mut)" font-family="IBM Plex Sans Condensed">cap</text></svg></div>
+   <div>
+    <h3><span class="n">3</span>Remove the unit</h3>
+    <ol>
+     <li>For front connectors: unlock the coupling ring and pull the connector straight off by its body. Never pull on the wires.</li>
+     <li>Loosen the hold-down knobs and slide the unit straight out of the tray. On rear-connector trays this also separates the rear connector, so keep it level.</li>
+     <li>Fit protective caps to the unit connectors and the harness connectors straight away.</li>
+     <li>Look at the pins on both sides. Note any that are bent, pushed back or corroded.</li>
+    </ol>
+   </div>
+  </article>
+
+  <article class="step">
+   <div class="art"><svg viewBox="0 0 220 160" aria-hidden="true"><path d="M40 30 H150 L160 140 H30 Z" fill="#b8c1c8"/><path d="M40 30 H150 L152 52 H38 Z" fill="#d7dde1"/><rect x="56" y="62" width="80" height="54" rx="4" fill="var(--slate2)" opacity=".55"/><path d="M60 30 V16 H130 V30" fill="none" stroke="#9aa7b0" stroke-width="3"/><rect x="150" y="70" width="52" height="70" rx="4" fill="var(--red)" transform="rotate(8 176 105)"/><circle cx="168" cy="80" r="4" fill="var(--bg)" transform="rotate(8 176 105)"/><g fill="#fff" opacity=".85" transform="rotate(8 176 105)"><rect x="158" y="94" width="36" height="4"/><rect x="158" y="104" width="28" height="4"/><rect x="158" y="114" width="32" height="4"/></g></svg></div>
+   <div>
+    <h3><span class="n">4</span>Bag, tag and inspect</h3>
+    <ol>
+     <li>Put the removed unit straight into a static shielding bag and close it.</li>
+     <li>Fill in an unserviceable tag: part number, serial number, aircraft registration, date and the defect as the crew reported it. Attach it to the bag.</li>
+     <li>Inspect the empty tray: mounting, hold-down hardware, cooling air holes, bonding strap and the rear connector if fitted.</li>
+     <li>Report any damage found before installing the new unit.</li>
+    </ol>
+   </div>
+  </article>
+
+  <article class="step">
+   <div class="art"><svg viewBox="0 0 220 160" aria-hidden="true"><rect x="20" y="104" width="190" height="10" rx="2" fill="var(--metal)"/><rect x="196" y="56" width="14" height="48" rx="2" fill="var(--metal2)"/><rect x="60" y="52" width="136" height="52" rx="4" fill="var(--slate2)"/><rect x="50" y="48" width="14" height="60" rx="3" fill="#24333d"/><circle cx="57" cy="62" r="4" fill="var(--metal2)"/><circle cx="57" cy="94" r="4" fill="var(--metal2)"/><path d="M30 78 H44" stroke="var(--pink)" stroke-width="3"/><path d="M200 30 V44 M194 38 L200 44 L206 38" stroke="var(--pink)" stroke-width="3" fill="none"/><path d="M100 78 H160" stroke="var(--pink)" stroke-width="3" stroke-dasharray="5 5"/><path d="M152 70 L162 78 L152 86" stroke="var(--pink)" stroke-width="3" fill="none"/></svg></div>
+   <div>
+    <h3><span class="n">5</span>Install the replacement</h3>
+    <ol>
+     <li>Check part number, modification status and serial number one more time against the paperwork.</li>
+     <li>Inspect the new unit's connectors before removing caps. Remove each cap only when you're about to connect.</li>
+     <li>Slide the unit straight into the tray until it seats fully, then tighten the hold-down knobs as the AMM says. Safety wire if called for.</li>
+     <li>Reconnect front connectors straight on until the coupling ring locks. Gently tug on the body to confirm it's locked.</li>
+    </ol>
+    <div class="caution"><b>CAUTION</b> If the unit won't seat, stop. Don't force it. A tilted unit is the most common way to bend rear connector pins.</div>
+   </div>
+  </article>
+
+  <article class="step">
+   <div class="art"><svg viewBox="0 0 220 160" aria-hidden="true"><rect x="20" y="20" width="180" height="120" rx="10" fill="#16222a"/><rect x="32" y="32" width="156" height="96" rx="4" fill="#1f3b48"/><path d="M44 96 L74 78 L98 88 L130 60 L156 70" stroke="#5fb2d6" stroke-width="3" fill="none"/><circle cx="160" cy="48" r="16" fill="var(--ok)"/><path d="M152 48 L158 54 L169 42" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/><g fill="#3b5866"><rect x="44" y="108" width="40" height="8" rx="2"/><rect x="92" y="108" width="40" height="8" rx="2"/></g></svg></div>
+   <div>
+    <h3><span class="n">6</span>Restore power and do the ops check</h3>
+    <ol>
+     <li>Remove your tools and caps from the area. Remove the collars and tags and reset the circuit breakers.</li>
+     <li>Power up and carry out the operational check in the AMM for that unit.</li>
+     <li>Check that no new caution or fault messages appear on other systems.</li>
+     <li>If the ops check fails, don't keep swapping parts. Record the result and troubleshoot using the AMM.</li>
+    </ol>
+    <div class="warn"><b>WARNING</b> If the AMM needs anything beyond an ops check, such as measurements, alignment or software configuration, the job is not elementary work. A maintenance release is needed.</div>
+   </div>
+  </article>
+
+  <article class="step">
+   <div class="art"><svg viewBox="0 0 220 160" aria-hidden="true"><rect x="36" y="24" width="150" height="116" rx="4" fill="var(--slate2)"/><rect x="44" y="30" width="134" height="104" rx="2" fill="var(--bg)"/><g fill="var(--line)"><rect x="54" y="44" width="110" height="5"/><rect x="54" y="58" width="96" height="5"/><rect x="54" y="72" width="104" height="5"/><rect x="54" y="86" width="80" height="5"/></g><path d="M58 112 C 70 100, 78 120, 90 106 S 108 112, 118 104" stroke="var(--ink)" stroke-width="2.5" fill="none"/><path d="M150 132 L196 70 L206 78 L160 140 Z" fill="var(--pink)"/><path d="M150 132 L146 146 L160 140 Z" fill="var(--ink)"/></svg></div>
+   <div>
+    <h3><span class="n">7</span>Records</h3>
+    <ol>
+     <li>Record the work in the technical records: description, AMM reference, part and serial number off, part and serial number on, ops check result, date and your name.</li>
+     <li><b>Elementary work:</b> enter it in the journey log. Only a person the owner has authorized may do and record it.</li>
+     <li><b>Maintenance:</b> the certifying person checks the work and signs the maintenance release before the aircraft flies.</li>
+     <li>Send the tagged and bagged unit to stores with a copy of the defect write-up.</li>
+    </ol>
+   </div>
+  </article>
+
+ </div>
+</div></section>
+
+<section class="band alt" id="elementary"><div class="wrap">
+ <h2>Is this swap elementary work?</h2>
+ <p style="max-width:44em">Standard 625 Appendix A lists every task that counts as elementary work, and the list is exhaustive. Item 18 covers some LRU swaps, but only when both conditions below are true.</p>
+ <div class="flow">
+  <div class="q">1. Is the unit rack-mounted or otherwise designed for rapid removal and replacement?</div>
+  <div class="q">2. Does the AMM call for nothing more than an operational check after installation?</div>
+  <div class="q">3. Is the person doing it authorized by the owner for elementary work?</div>
+ </div>
+ <div class="decide" style="margin-top:18px">
+  <div class="out ew"><h3>Yes to all three</h3><p style="margin:0">It can be elementary work. No maintenance release is needed, but the work must be recorded in the journey log under CAR 605.94 and done using the AMM's methods under CAR 571.02.</p></div>
+  <div class="arrow">or</div>
+  <div class="out mr"><h3>No to any of them</h3><p style="margin:0">It is maintenance. It must be done under the AMO's procedures and a maintenance release must be signed under CAR 571.10 before flight.</p></div>
+ </div>
+ <p class="small" style="margin-top:14px">Some operators' maintenance control manuals are stricter than the CARs. Always follow the operator's manual if it says more.</p>
+</div></section>
+
+<section class="band" id="checklist"><div class="wrap">
+ <h2>Task checklist</h2>
+ <div class="bar"><div class="prog" aria-hidden="true"><i id="pf"></i></div><span id="pc" class="cond" style="font-weight:600;white-space:nowrap">0 of 0 done</span><button class="btn" id="reset" type="button">Clear checklist</button></div>
+ <div class="check" id="ck"></div>
+</div></section>
+
+<section class="band alt" id="card"><div class="wrap two">
+ <div>
+  <h2>ESD and connector quick card</h2>
+  <p>The six things to remember at the aircraft. In the shop it's printed and kept at every avionics bench and in the line kit.</p>
+  <p class="small">Same rules as Steps 2 to 5, cut down for the ramp.</p>
+ </div>
+ <div class="card">
+  <div class="top">Before you touch an LRU</div>
+  <div class="body">
+   <div class="cell"><b>Power off</b><span>Masters off, CBs pulled, collared and tagged</span></div>
+   <div class="cell"><b>Test the strap</b><span>Tester first. Failed strap means no work</span></div>
+   <div class="cell"><b>Clip to ground</b><span>Bare skin, approved ground point, stay connected</span></div>
+   <div class="cell"><b>Pull straight</b><span>By the body, never the wires, never tilted</span></div>
+   <div class="cell"><b>Cap it now</b><span>Unit and harness, the moment they separate</span></div>
+   <div class="cell"><b>Silver bag</b><span>Shielding bag and tag. Pink bags don't shield</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="mistakes"><div class="wrap">
+ <h2>Common mistakes, and what this SOP does about them</h2>
+ <div class="scroll"><table class="refs">
+  <thead><tr><th>Mistake</th><th>What happens</th><th>Prevented by</th></tr></thead>
+  <tbody>
+   <tr><td>Strap not worn or not tested</td><td>Hidden ESD damage, early failure, "no fault found" returns</td><td>Step 2, quick card</td></tr>
+   <tr><td>Connectors left uncapped</td><td>Dirt and moisture in pins, damaged contacts</td><td>Steps 3 and 5</td></tr>
+   <tr><td>Unit forced into the tray</td><td>Bent or pushed-back rear pins</td><td>Step 5 caution</td></tr>
+   <tr><td>Wrong part or mod status fitted</td><td>System faults, unapproved configuration</td><td>Steps 1 and 5</td></tr>
+   <tr><td>Swap treated as elementary work when it isn't</td><td>Aircraft flies without a valid maintenance release</td><td>Decision chart, Step 6 warning</td></tr>
+   <tr><td>Removed unit not tagged</td><td>Unserviceable unit ends up back in stock</td><td>Step 4</td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<section class="band alt" id="record"><div class="wrap two">
+ <div>
+  <h2>Revision record</h2>
+  <div class="scroll"><table class="refs">
+   <thead><tr><th>Rev</th><th>Date</th><th>Change</th></tr></thead>
+   <tbody><tr><td>1</td><td style="white-space:nowrap">Dec 2026</td><td>First issue</td></tr></tbody>
+  </table></div>
+ </div>
+ <div>
+  <h2>Approval</h2>
+  <div class="sig"><div>Prepared: Maris Sternbergs</div><div>Reviewed</div><div>Approved (Quality)</div></div>
+ </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+ <p style="margin:0">Sternbergs Avionics AMO is fictional. Written by Maris Sternbergs, Avionics Technician program, Mohawk College, as a capstone project for The AI User Playbook (Fall 2026). Drawn illustrations made for this page. Drafted with help from Claude and checked against the CARs and maintenance manual practices.</p>
+</div></footer>
+
+<script>
+{
+const items=[
+ ["Prepare",["Work order, defect and AMM task confirmed","Replacement part number, mod status and serial number checked","Release paperwork with the replacement unit","Masters off, external power disconnected","Circuit breakers pulled, collared and tagged"]],
+ ["ESD",["Wrist strap tested and passed","Strap on bare skin and clipped to an approved ground","Shielding bag, caps and tags within reach"]],
+ ["Remove",["Connectors pulled straight by the body","Unit slid straight out of the tray","Unit and harness connectors capped","Pins inspected and findings noted","Unit bagged and tagged unserviceable","Tray, hardware and bonding inspected"]],
+ ["Install",["Part and serial number re-checked against paperwork","Caps removed only at connection","Unit fully seated, hold-downs tightened per AMM","Safety wire fitted if required","Connectors locked and tug-checked"]],
+ ["Close out",["Tools and caps cleared, CBs reset","Ops check per AMM passed","No new fault messages on other systems","Elementary work or maintenance decided with the chart","Technical records completed","Journey log entry or maintenance release done","Removed unit sent to stores"]]
+];
+const ck=document.getElementById('ck');
+let n=0;
+ck.innerHTML=items.map(([g,list])=>'<div class="grp">'+g+'</div>'+list.map(t=>'<button type="button" id="c'+(n++)+'" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>'+t+'</span></button>').join('')).join('');
+const btns=[...ck.querySelectorAll('button')];
+const pf=document.getElementById('pf'),pc=document.getElementById('pc');
+const upd=()=>{const d=btns.filter(b=>b.getAttribute('aria-pressed')==='true').length;pf.style.width=(d/btns.length*100)+'%';pc.textContent=d+' of '+btns.length+' done';};
+btns.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');upd();}));
+document.getElementById('reset').addEventListener('click',()=>{btns.forEach(b=>b.setAttribute('aria-pressed','false'));upd();});
+upd();
+}
+</script>
+</body>
+</html>
